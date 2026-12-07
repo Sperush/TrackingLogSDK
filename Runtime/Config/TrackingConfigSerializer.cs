@@ -57,7 +57,6 @@ namespace TrackingLogSDK
             AppendStringProp(sb, ind, sp, "payload_format", cfg.PayloadFormat.ToString(), true, nl);
             AppendStringProp(sb, ind, sp, "wrapped_data_field", cfg.WrappedDataField ?? "data", true, nl);
 
-            AppendBoolProp(sb, ind, sp, "is_game", cfg.IsGame, true, nl);
             AppendBoolProp(sb, ind, sp, "auto_generate_anonymous_user_id", cfg.AutoGenerateAnonymousUserId, true, nl);
             AppendFloatProp(sb, ind, sp, "in_progress_interval_seconds", cfg.InProgressIntervalSeconds, true, nl);
             AppendBoolProp(sb, ind, sp, "in_progress_delta_events_only", cfg.InProgressDeltaEventsOnly, true, nl);
@@ -129,7 +128,6 @@ namespace TrackingLogSDK
             });
             ApplyString(root, "wrapped_data_field", v => { if (!string.IsNullOrWhiteSpace(v)) cfg.WrappedDataField = v.Trim(); });
 
-            ApplyBool(root, "is_game", v => cfg.IsGame = v);
             ApplyBool(root, "auto_generate_anonymous_user_id", v => cfg.AutoGenerateAnonymousUserId = v);
             ApplyFloat(root, "in_progress_interval_seconds", v => { if (v > 0f) cfg.InProgressIntervalSeconds = v; });
             ApplyBool(root, "in_progress_delta_events_only", v => cfg.InProgressDeltaEventsOnly = v);

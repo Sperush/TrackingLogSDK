@@ -146,24 +146,24 @@ namespace TrackingLogSDK
             }
         }
 
-        public void StartLevel(string levelId, string levelType = "normal", bool? isGame = null)
+        public void StartLevel(string levelId, string levelType = "normal")
         {
-            BeginLevelInternal(levelId, levelType, isRetry: false, isGame: isGame ?? _config.IsGame);
+            BeginLevelInternal(levelId, levelType, isRetry: false);
         }
 
-        public void StartLevel(int levelId, string levelType = "normal", bool? isGame = null)
+        public void StartLevel(int levelId, string levelType = "normal")
         {
-            BeginLevelInternal(levelId, levelType, isRetry: false, isGame: isGame ?? _config.IsGame);
+            BeginLevelInternal(levelId, levelType, isRetry: false);
         }
 
-        public void RetryLevel(string levelId, string levelType = "normal", bool? isGame = null)
+        public void RetryLevel(string levelId, string levelType = "normal")
         {
-            BeginLevelInternal(levelId, levelType, isRetry: true, isGame: isGame ?? _config.IsGame);
+            BeginLevelInternal(levelId, levelType, isRetry: true);
         }
 
-        public void RetryLevel(int levelId, string levelType = "normal", bool? isGame = null)
+        public void RetryLevel(int levelId, string levelType = "normal")
         {
-            BeginLevelInternal(levelId, levelType, isRetry: true, isGame: isGame ?? _config.IsGame);
+            BeginLevelInternal(levelId, levelType, isRetry: true);
         }
 
         public void RetryCurrentLevel()
@@ -173,13 +173,7 @@ namespace TrackingLogSDK
                 return;
             }
 
-            BeginLevelInternal(_level.LevelId, _level.LevelType, isRetry: true, isGame: _level.IsGame);
-        }
-
-        public void SetIsGame(bool isGame)
-        {
-            _config.IsGame = isGame;
-            _level.SetIsGame(isGame);
+            BeginLevelInternal(_level.LevelId, _level.LevelType, isRetry: true);
         }
 
         public void TrackLevelEvent(string eventName, string value = "")
@@ -306,7 +300,7 @@ namespace TrackingLogSDK
             }
         }
 
-        private void BeginLevelInternal(object levelId, string levelType, bool isRetry, bool isGame)
+        private void BeginLevelInternal(object levelId, string levelType, bool isRetry)
         {
             if (!_session.IsActive)
             {
@@ -320,7 +314,7 @@ namespace TrackingLogSDK
 
             string levelKey = Convert.ToString(levelId ?? string.Empty, CultureInfo.InvariantCulture) ?? string.Empty;
             int attemptId = _attemptStore.NextAttempt(_metadata.GameId, levelKey);
-            LevelPayloadData data = _level.Start(levelId, levelType, attemptId, isRetry, isGame);
+            LevelPayloadData data = _level.Start(levelId, levelType, attemptId, isRetry);
 
             long nowMs = _clock.UtcNowMs;
             string json = TrackingPayloadBuilder.BuildLevelPayload(_config, _metadata, nowMs, data);

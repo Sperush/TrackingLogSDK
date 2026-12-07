@@ -24,7 +24,7 @@ Zero-dependency Unity UPM package for standardized game telemetry (`session_trac
     }
   ],
   "dependencies": {
-    "com.trackinglog.sdk": "1.4.0"
+    "com.trackinglog.sdk": "1.4.1"
   }
 }
 ```
@@ -73,7 +73,6 @@ https://github.com/Sperush/TrackingLogSDK.git
   "collection": "B1_Quang",
   "build_id": "build_01",
   "type": 0,
-  "is_game": false,
   "in_progress_interval_seconds": 5,
   "enable_http_transport": true,
   "enable_console_transport": false
@@ -222,7 +221,6 @@ TrackingLog.Initialize(config, new MyCustomTransport());
   "action_type": null,
   "lose_reason": null,
   "level_type": "normal",
-  "is_game": false,
   "events": [
     {
       "event_name": "checkpoint_reached",

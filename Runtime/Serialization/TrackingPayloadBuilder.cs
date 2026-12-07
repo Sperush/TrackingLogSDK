@@ -17,7 +17,6 @@ namespace TrackingLogSDK
         public string ActionType;
         public string LoseReason;
         public string LevelType;
-        public bool IsGame;
         public IReadOnlyList<LevelSubEvent> Events;
         public IDictionary<string, object> Result;
     }
@@ -93,7 +92,6 @@ namespace TrackingLogSDK
                 }
 
                 writer.WriteProperty("level_type", data.LevelType ?? string.Empty);
-                writer.WriteProperty("is_game", data.IsGame);
 
                 writer.WriteKey("events");
                 writer.BeginArray();

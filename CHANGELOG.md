@@ -2,6 +2,11 @@
 
 All notable changes to this package will be documented in this file.
 
+## [1.4.1] - 2026-12-07
+
+### Removed
+- Removed `is_game` field from `level_track`, `TrackingConfig`, `TrackingConfigAsset`, `TrackingConfigSerializer`, `LevelTracker`, `TrackingEngine`, and `TrackingLog` (reverted `1.4.0` addition).
+
 ## [1.4.0] - 2026-12-07
 
 ### Added
