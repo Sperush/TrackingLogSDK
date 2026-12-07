@@ -33,6 +33,8 @@ namespace TrackingLogSDK
         public string GameId = "";
         public string GameVersion = "";
         public string BuildId = "";
+        [Tooltip("0: Hệ Chính Quy (Mặc định), 1: Hệ Từ Xa")]
+        public int Type = 0;
         [Tooltip("Leave empty to auto-detect platform.")]
         public string PlatformOverride = "";
         [Tooltip("Leave empty to auto-detect browser on WebGL.")]
@@ -93,6 +95,7 @@ namespace TrackingLogSDK
                 GameId = GameId ?? string.Empty,
                 GameVersion = string.IsNullOrWhiteSpace(GameVersion) ? Application.version : GameVersion,
                 BuildId = BuildId ?? string.Empty,
+                Type = Type,
                 PlatformOverride = PlatformOverride ?? string.Empty,
                 BrowserOverride = BrowserOverride ?? string.Empty,
                 Collection = Collection != null ? Collection.Trim() : string.Empty,

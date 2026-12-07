@@ -526,5 +526,41 @@ namespace TrackingLogSDK.Tests
             Assert.IsTrue(endJson.Contains("\"event_name\":\"pause\",\"value\":\"menu\""));
             Assert.IsTrue(endJson.Contains("\"event_name\":\"resume\",\"value\":\"8.345\""), "Expected resume value 8.345 in: " + endJson);
         }
+
+        [Test]
+        public void MetadataType_DefaultsToZero_AndSupportsRuntimeAndConfigOverride()
+        {
+            var defaultConfig = new TrackingConfig();
+            Assert.AreEqual(0, defaultConfig.Type);
+
+            var clock = new FakeClock(1795762596804L);
+            var transport = new InMemoryLogTransport();
+            var engine = new TrackingEngine(CreateBaseConfig(), CreateBaseMetadata(), transport, new InMemoryAttemptStore(), clock);
+
+            engine.StartSession();
+            engine.StartLevel("Lv_01", "normal");
+            engine.TrackCustomEvent("custom_track", new Dictionary<string, object> { { "k", "v" } }, "ping");
+
+            Assert.AreEqual(3, transport.Sent.Count);
+            Assert.IsTrue(transport.Sent[0].JsonBody.Contains("\"type\":0"));
+            Assert.IsTrue(transport.Sent[1].JsonBody.Contains("\"type\":0"));
+            Assert.IsTrue(transport.Sent[2].JsonBody.Contains("\"type\":0"));
+
+            engine.SetType(1);
+            engine.EndLevelWin();
+            engine.EndSession();
+
+            Assert.AreEqual(5, transport.Sent.Count);
+            Assert.IsTrue(transport.Sent[3].JsonBody.Contains("\"type\":1"));
+            Assert.IsTrue(transport.Sent[4].JsonBody.Contains("\"type\":1"));
+
+            TrackingConfig omittedType = TrackingConfigSerializer.FromJson("{\"game_id\":\"physic_game\"}");
+            Assert.AreEqual(0, omittedType.Type);
+
+            TrackingConfig remoteType = TrackingConfigSerializer.FromJson("{\"type\":1}");
+            Assert.AreEqual(1, remoteType.Type);
+            string serialized = TrackingConfigSerializer.ToJson(remoteType, prettyPrint: false);
+            Assert.IsTrue(serialized.Contains("\"type\":1"));
+        }
     }
 }

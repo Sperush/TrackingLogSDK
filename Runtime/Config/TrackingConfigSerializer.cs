@@ -43,6 +43,7 @@ namespace TrackingLogSDK
             AppendStringProp(sb, ind, sp, "collection", cfg.Collection ?? string.Empty, true, nl);
             AppendStringProp(sb, ind, sp, "game_version", cfg.GameVersion ?? string.Empty, true, nl);
             AppendStringProp(sb, ind, sp, "build_id", cfg.BuildId ?? string.Empty, true, nl);
+            AppendIntProp(sb, ind, sp, "type", cfg.Type, true, nl);
             AppendStringProp(sb, ind, sp, "platform_override", cfg.PlatformOverride ?? string.Empty, true, nl);
             AppendStringProp(sb, ind, sp, "browser_override", cfg.BrowserOverride ?? string.Empty, true, nl);
 
@@ -107,6 +108,7 @@ namespace TrackingLogSDK
             ApplyString(root, "collection", v => cfg.Collection = v != null ? v.Trim() : string.Empty);
             ApplyString(root, "game_version", v => { if (v != null) cfg.GameVersion = v; });
             ApplyString(root, "build_id", v => cfg.BuildId = v ?? string.Empty);
+            ApplyInt(root, "type", v => cfg.Type = v);
             ApplyString(root, "platform_override", v => cfg.PlatformOverride = v ?? string.Empty);
             ApplyString(root, "browser_override", v => cfg.BrowserOverride = v ?? string.Empty);
 

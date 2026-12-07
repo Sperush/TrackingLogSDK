@@ -33,6 +33,7 @@ namespace TrackingLogSDK
         public string GameId = string.Empty;
         public string GameVersion = "1.0.0";
         public string BuildId = string.Empty;
+        public int Type = 0;
         public string PlatformOverride = string.Empty;
         public string BrowserOverride = string.Empty;
 

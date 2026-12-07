@@ -2,6 +2,12 @@
 
 All notable changes to this package will be documented in this file.
 
+## [1.3.0] - 2026-12-07
+
+### Added
+- Added integer metadata field `type` (`0`: Hệ Chính Quy (default), `1`: Hệ Từ Xa) to common metadata attached to every event (`session_track`, `level_track`, custom events).
+- Added `TrackingConfig.Type`, `TrackingConfigAsset.Type`, `TrackingMetadata.Type`, JSON config serialization (`"type"`), and `TrackingLog.SetType(int)` / `TrackingEngine.SetType(int)`.
+
 ## [1.2.1] - 2026-11-27
 
 ### Fixed

@@ -74,6 +74,11 @@ namespace TrackingLogSDK
             _metadata.UserId = userId ?? string.Empty;
         }
 
+        public void SetType(int type)
+        {
+            _metadata.Type = type;
+        }
+
         public void SetCustomMetadata(string key, object value)
         {
             if (string.IsNullOrEmpty(key))

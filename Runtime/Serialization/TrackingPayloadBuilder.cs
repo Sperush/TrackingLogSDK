@@ -223,6 +223,7 @@ namespace TrackingLogSDK
             writer.WriteProperty("browser", meta.Browser ?? string.Empty);
             writer.WriteProperty("device_model", meta.DeviceModel ?? string.Empty);
             writer.WriteProperty("os_version", meta.OsVersion ?? string.Empty);
+            writer.WriteProperty("type", meta.Type);
 
             if (meta.CustomMetadata != null)
             {

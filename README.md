@@ -24,7 +24,7 @@ Zero-dependency Unity UPM package for standardized game telemetry (`session_trac
     }
   ],
   "dependencies": {
-    "com.trackinglog.sdk": "1.2.1"
+    "com.trackinglog.sdk": "1.3.0"
   }
 }
 ```
@@ -72,6 +72,7 @@ https://github.com/Sperush/TrackingLogSDK.git
   "game_id": "physic_game",
   "collection": "B1_Quang",
   "build_id": "build_01",
+  "type": 0,
   "in_progress_interval_seconds": 5,
   "enable_http_transport": true,
   "enable_console_transport": false
@@ -186,6 +187,7 @@ TrackingLog.Initialize(config, new MyCustomTransport());
   "browser": "",
   "device_model": "PC",
   "os_version": "Windows 11",
+  "type": 0,
   "action_name": "start",
   "start_time": 1795718133134,
   "end_time": null,
@@ -209,6 +211,7 @@ TrackingLog.Initialize(config, new MyCustomTransport());
   "browser": "Chrome 130",
   "device_model": "Browser",
   "os_version": "Windows 10/11",
+  "type": 0,
   "attempt_id": 1,
   "level_id": "Lv_0001",
   "start_time": 1795718133134,

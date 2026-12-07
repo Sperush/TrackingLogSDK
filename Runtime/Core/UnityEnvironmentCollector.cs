@@ -19,6 +19,7 @@ namespace TrackingLogSDK
                     ? config.GameVersion
                     : Application.version,
                 BuildId = config != null ? (config.BuildId ?? string.Empty) : string.Empty,
+                Type = config != null ? config.Type : 0,
                 DeviceModel = SystemInfo.deviceModel ?? string.Empty,
                 OsVersion = SystemInfo.operatingSystem ?? string.Empty,
                 Platform = NormalizePlatform(Application.platform),

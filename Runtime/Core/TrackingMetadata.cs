@@ -17,6 +17,7 @@ namespace TrackingLogSDK
         public string Browser = string.Empty;
         public string DeviceModel = string.Empty;
         public string OsVersion = string.Empty;
+        public int Type = 0;
 
         public readonly Dictionary<string, object> CustomMetadata =
             new Dictionary<string, object>(StringComparer.Ordinal);
@@ -33,7 +34,8 @@ namespace TrackingLogSDK
                 Platform = Platform,
                 Browser = Browser,
                 DeviceModel = DeviceModel,
-                OsVersion = OsVersion
+                OsVersion = OsVersion,
+                Type = Type
             };
 
             foreach (KeyValuePair<string, object> kv in CustomMetadata)

@@ -150,6 +150,11 @@ namespace TrackingLogSDK
             if (_engine != null) _engine.SetUserId(userId);
         }
 
+        public static void SetType(int type)
+        {
+            if (_engine != null) _engine.SetType(type);
+        }
+
         public static void SetCustomMetadata(string key, object value)
         {
             if (_engine != null) _engine.SetCustomMetadata(key, value);
