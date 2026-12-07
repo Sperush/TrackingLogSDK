@@ -562,5 +562,49 @@ namespace TrackingLogSDK.Tests
             string serialized = TrackingConfigSerializer.ToJson(remoteType, prettyPrint: false);
             Assert.IsTrue(serialized.Contains("\"type\":1"));
         }
+
+        [Test]
+        public void LevelTrack_IsGame_DefaultsToFalse_AndSupportsConfigAndPerLevelOverride()
+        {
+            var defaultConfig = new TrackingConfig();
+            Assert.IsFalse(defaultConfig.IsGame);
+
+            var clock = new FakeClock(1796638315000L);
+            var transport = new InMemoryLogTransport();
+            var engine = new TrackingEngine(CreateBaseConfig(), CreateBaseMetadata(), transport, new InMemoryAttemptStore(), clock);
+
+            engine.StartSession();
+            engine.StartLevel("Lv_01", "normal");
+            clock.AdvanceSeconds(5.0);
+            engine.Tick(5.0f);
+            engine.EndLevelWin();
+
+            // session_track must not include is_game; level_track start/in_progress/end must emit is_game:false
+            Assert.IsFalse(transport.Sent[0].JsonBody.Contains("\"is_game\":"));
+            Assert.IsTrue(transport.Sent[1].JsonBody.Contains("\"is_game\":false"));
+            Assert.IsTrue(transport.Sent[2].JsonBody.Contains("\"is_game\":false"));
+            Assert.IsTrue(transport.Sent[3].JsonBody.Contains("\"is_game\":false"));
+
+            // Per-level override isGame: true must persist across in_progress, end, and RetryCurrentLevel
+            engine.StartLevel("Lv_02", "special", isGame: true);
+            clock.AdvanceSeconds(5.0);
+            engine.Tick(5.0f);
+            engine.RetryCurrentLevel();
+            engine.EndLevelWin();
+
+            Assert.IsTrue(transport.Sent[4].JsonBody.Contains("\"is_game\":true"));
+            Assert.IsTrue(transport.Sent[5].JsonBody.Contains("\"is_game\":true"));
+            Assert.IsTrue(transport.Sent[6].JsonBody.Contains("\"action_type\":\"quit_level\""));
+            Assert.IsTrue(transport.Sent[6].JsonBody.Contains("\"is_game\":true"));
+            Assert.IsTrue(transport.Sent[7].JsonBody.Contains("\"action_name\":\"retry\""));
+            Assert.IsTrue(transport.Sent[7].JsonBody.Contains("\"is_game\":true"));
+            Assert.IsTrue(transport.Sent[8].JsonBody.Contains("\"action_name\":\"end\""));
+            Assert.IsTrue(transport.Sent[8].JsonBody.Contains("\"is_game\":true"));
+
+            // Config serialization round-trip
+            TrackingConfig fromJson = TrackingConfigSerializer.FromJson("{\"is_game\":true}");
+            Assert.IsTrue(fromJson.IsGame);
+            Assert.IsTrue(TrackingConfigSerializer.ToJson(fromJson, prettyPrint: false).Contains("\"is_game\":true"));
+        }
     }
 }

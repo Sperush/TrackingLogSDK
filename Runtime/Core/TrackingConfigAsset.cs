@@ -54,6 +54,8 @@ namespace TrackingLogSDK
         public string WrappedDataField = "data";
 
         [Header("Tracking Behavior")]
+        [Tooltip("Default value for level_track.is_game (false by default).")]
+        public bool IsGame = false;
         public bool AutoGenerateAnonymousUserId = true;
         [Min(0.5f)]
         public float InProgressIntervalSeconds = 5f;
@@ -108,6 +110,7 @@ namespace TrackingLogSDK
                 IncludeUserField = IncludeUserField,
                 PayloadFormat = PayloadFormat,
                 WrappedDataField = string.IsNullOrWhiteSpace(WrappedDataField) ? "data" : WrappedDataField,
+                IsGame = IsGame,
                 AutoGenerateAnonymousUserId = AutoGenerateAnonymousUserId,
                 InProgressIntervalSeconds = InProgressIntervalSeconds > 0f ? InProgressIntervalSeconds : 5f,
                 InProgressDeltaEventsOnly = InProgressDeltaEventsOnly,

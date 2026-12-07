@@ -175,29 +175,34 @@ namespace TrackingLogSDK
             if (_engine != null) _engine.EndSession();
         }
 
-        public static void StartLevel(string levelId, string levelType = "normal")
+        public static void StartLevel(string levelId, string levelType = "normal", bool? isGame = null)
         {
-            if (_engine != null) _engine.StartLevel(levelId, levelType);
+            if (_engine != null) _engine.StartLevel(levelId, levelType, isGame);
         }
 
-        public static void StartLevel(int levelId, string levelType = "normal")
+        public static void StartLevel(int levelId, string levelType = "normal", bool? isGame = null)
         {
-            if (_engine != null) _engine.StartLevel(levelId, levelType);
+            if (_engine != null) _engine.StartLevel(levelId, levelType, isGame);
         }
 
-        public static void RetryLevel(string levelId, string levelType = "normal")
+        public static void RetryLevel(string levelId, string levelType = "normal", bool? isGame = null)
         {
-            if (_engine != null) _engine.RetryLevel(levelId, levelType);
+            if (_engine != null) _engine.RetryLevel(levelId, levelType, isGame);
         }
 
-        public static void RetryLevel(int levelId, string levelType = "normal")
+        public static void RetryLevel(int levelId, string levelType = "normal", bool? isGame = null)
         {
-            if (_engine != null) _engine.RetryLevel(levelId, levelType);
+            if (_engine != null) _engine.RetryLevel(levelId, levelType, isGame);
         }
 
         public static void RetryCurrentLevel()
         {
             if (_engine != null) _engine.RetryCurrentLevel();
+        }
+
+        public static void SetIsGame(bool isGame)
+        {
+            if (_engine != null) _engine.SetIsGame(isGame);
         }
 
         public static void TrackLevelEvent(string eventName, string value = "")

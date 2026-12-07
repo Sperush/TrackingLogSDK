@@ -50,6 +50,7 @@ namespace TrackingLogSDK
         public string WrappedDataField = "data";
 
         // Tracking Behavior
+        public bool IsGame = false;
         public bool AutoGenerateAnonymousUserId = true;
         public float InProgressIntervalSeconds = 5f;
         public bool InProgressDeltaEventsOnly = true;

@@ -2,6 +2,12 @@
 
 All notable changes to this package will be documented in this file.
 
+## [1.4.0] - 2026-12-07
+
+### Added
+- Added boolean field `is_game` (default `false`) to all `level_track` events (`start`, `retry`, `in_progress`, `end`).
+- Added `TrackingConfig.IsGame`, `TrackingConfigAsset.IsGame`, JSON config serialization (`"is_game"`), optional `isGame` parameter on `StartLevel`/`RetryLevel`, and `TrackingLog.SetIsGame(bool)` / `TrackingEngine.SetIsGame(bool)`.
+
 ## [1.3.0] - 2026-12-07
 
 ### Added

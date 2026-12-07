@@ -22,6 +22,7 @@ namespace TrackingLogSDK
         public object LevelId { get; private set; }
         public string LevelKey { get; private set; }
         public string LevelType { get; private set; }
+        public bool IsGame { get; private set; }
         public int AttemptId { get; private set; }
         public long StartTimeMs { get; private set; }
         public float ActiveDurationSec { get; private set; }
@@ -33,11 +34,12 @@ namespace TrackingLogSDK
             _clock = clock ?? new SystemClock();
         }
 
-        public LevelPayloadData Start(object levelId, string levelType, int attemptId, bool isRetry)
+        public LevelPayloadData Start(object levelId, string levelType, int attemptId, bool isRetry, bool isGame = false)
         {
             LevelId = levelId ?? string.Empty;
             LevelKey = Convert.ToString(LevelId, System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty;
             LevelType = levelType ?? string.Empty;
+            IsGame = isGame;
             AttemptId = attemptId;
             StartTimeMs = _clock.UtcNowMs;
             ActiveDurationSec = 0f;
@@ -63,9 +65,18 @@ namespace TrackingLogSDK
                 ActionType = null,
                 LoseReason = null,
                 LevelType = LevelType,
+                IsGame = IsGame,
                 Events = Array.Empty<LevelSubEvent>(),
                 Result = new Dictionary<string, object>(0)
             };
+        }
+
+        public void SetIsGame(bool isGame)
+        {
+            if (IsActive)
+            {
+                IsGame = isGame;
+            }
         }
 
         public void SetResultProvider(Func<IDictionary<string, object>> provider)
@@ -188,6 +199,7 @@ namespace TrackingLogSDK
                 ActionType = null,
                 LoseReason = null,
                 LevelType = LevelType,
+                IsGame = IsGame,
                 Events = eventsSnapshot,
                 Result = BuildMergedResult(null)
             };
@@ -218,6 +230,7 @@ namespace TrackingLogSDK
                 ActionType = normalizedActionType,
                 LoseReason = normalizedLoseReason,
                 LevelType = LevelType,
+                IsGame = IsGame,
                 Events = new List<LevelSubEvent>(_allEvents),
                 Result = BuildMergedResult(finalResult)
             };
